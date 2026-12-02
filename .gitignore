@@ -1,0 +1,22 @@
+# 建置產物 / build output
+build/
+build*/
+*.o
+*.a
+*.so
+*.so.*
+
+# 模型權重 / model weights (1.19 GB, 用腳本下載)
+*.gguf
+models/
+
+# 執行期狀態 / runtime state
+logs/
+*.log
+s10-2-bitnet-report-*.md
+
+# 編輯器 / editor
+.vscode/
+.idea/
+*.swp
+.DS_Store
