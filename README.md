@@ -41,7 +41,7 @@
 |---|---|---|---|---|
 | **Atom N280, real hardware / 實機** (i686, SSE2+SSSE3) | **0.03 tok/s** | **0.03 tok/s** | Unusable / 語意不通 | `bench-20261202-1507.md` |
 | i386 container on x86_64 host / 容器 (SSE2+SSSE3) | 0.36 tok/s | 0.32 tok/s | Unusable / 語意不通 | container test / 容器測試 |
-| **i5-4690, real hardware / 實機** (x86_64, AVX2+FMA) | **46.84 tok/s** (2 threads) / 51.58 (4 threads) | **8.46 tok/s** (2 threads) / 6.93 (4 threads) | Not tested in this run / 本次未測 | `i5-4690/bench-20261205-0727-avx2.md` |
+| **i5-4690, real hardware / 實機** (x86_64, AVX2+FMA) | **46.84 tok/s** (2 threads) / 51.58 (4 threads) | **8.46 tok/s** (2 threads) / 6.93 (4 threads) | Not tested in this run / 本次未測 | `bench-20261205-0727-avx2.md` |
 
 **EN:** N280 settings: `llama-bench -p 32 -n 16 -r 1 -t 1 -b 64 -ub 32`. The container numbers come from an i386 Debian 12 container (gcc 12.2.0, cmake 3.25.1, same versions as MX 23.x) on a ~3.5 GHz x86_64 host; they are **not** N280 numbers and are roughly 10x faster than the real machine. The real N280 measured ~0.03 tok/s, i.e. about 30+ seconds per token. An earlier estimate of 0.13-0.2 tok/s in this README was too optimistic and has been replaced by the measurement.
 
@@ -57,15 +57,15 @@ Reports are generated on the machine itself, see `s10-2-bitnet-report-20261202-1
 
 ## Desktop i5 comparison / 桌機 i5 對照
 
-**EN:** For scale, a plain llama.cpp `llama-bench` on an i5-2400 (Sandy Bridge, AVX only, no AVX2/FMA), 4 threads, Qwen2.5-1.5B Q4_K_M: **pp512 22.06 t/s, tg128 8.83 t/s**. This is a different model and runtime from the BitNet runs above, so it is a hardware reference, not a like-for-like comparison. Raw table: [`i5-2400/bench-20260810-i5-2400.md`](i5-2400/bench-20260810-i5-2400.md). For the i5-4690 (AVX2) BitNet run, see `i5-4690/bench-20261205-0727-avx2.md`.
+**EN:** For scale, a plain llama.cpp `llama-bench` on an i5-2400 (Sandy Bridge, AVX only, no AVX2/FMA), 4 threads, Qwen2.5-1.5B Q4_K_M: **pp512 22.06 t/s, tg128 8.83 t/s**. This is a different model and runtime from the BitNet runs above, so it is a hardware reference, not a like-for-like comparison. Raw table: [`bench-20260810-i5-2400.md`](bench-20260810-i5-2400.md). For the i5-4690 (AVX2) BitNet run, see `bench-20261205-0727-avx2.md`.
 
-**中文：** 作為對照，i5-2400（Sandy Bridge，僅 AVX、無 AVX2/FMA）4 執行緒跑 Qwen2.5-1.5B Q4_K_M 的 `llama-bench`：**pp512 22.06 t/s、tg128 8.83 t/s**。模型與執行環境都和上面的 BitNet 不同，所以只是硬體參考，不是同條件比較。原始表格見 [`i5-2400/bench-20260810-i5-2400.md`](i5-2400/bench-20260810-i5-2400.md)。i5-4690（AVX2）的 BitNet 測試見 `i5-4690/bench-20261205-0727-avx2.md`。
+**中文：** 作為對照，i5-2400（Sandy Bridge，僅 AVX、無 AVX2/FMA）4 執行緒跑 Qwen2.5-1.5B Q4_K_M 的 `llama-bench`：**pp512 22.06 t/s、tg128 8.83 t/s**。模型與執行環境都和上面的 BitNet 不同，所以只是硬體參考，不是同條件比較。原始表格見 [`bench-20260810-i5-2400.md`](bench-20260810-i5-2400.md)。i5-4690（AVX2）的 BitNet 測試見 `bench-20261205-0727-avx2.md`。
 
 Reproduce / 重現：
 
 ```bash
-VARIANT=avx  bash i5-2400/i5_llama_bench.sh   # i5-2400: AVX only / 僅 AVX
-VARIANT=avx2 bash i5-2400/i5_llama_bench.sh   # i5-4690: AVX2 + FMA
+VARIANT=avx  bash i5_llama_bench.sh   # i5-2400: AVX only / 僅 AVX
+VARIANT=avx2 bash i5_llama_bench.sh   # i5-4690: AVX2 + FMA
 ```
 
 ---
